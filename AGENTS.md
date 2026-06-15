@@ -21,7 +21,12 @@ Conventions and notes for AI coding agents working in this repo.
 
 ## Status
 
-Scaffold only. No navigation, auth, maps, or features wired up yet.
+Solo mode implemented: a map screen (`react-native-maps` on device, web
+placeholder), an "add a spot" flow (name, description, location, photos/videos)
+with local `AsyncStorage` persistence, an all-spots list, and a spot detail
+view. Navigation is a native stack (`@react-navigation/native-stack`); the
+hamburger menu is a dropdown modal. Not yet built: auth, find friends, groups,
+and shared spot collections (these will use Supabase).
 
 ## Cursor Cloud specific instructions
 
