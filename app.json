@@ -17,7 +17,16 @@
     "web": {
       "bundler": "metro"
     },
-    "plugins": [],
+    "plugins": [
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Mr. Clipped Up to access your photos so you can attach them to a spot.",
+          "cameraPermission": "Allow Mr. Clipped Up to use the camera so you can capture a spot."
+        }
+      ]
+    ],
     "experiments": {
       "typedRoutes": false
     }

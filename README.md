@@ -55,4 +55,7 @@ client bundle, so only put values there that are safe on a user's device.
 
 ## Status
 
-Foundation only. No navigation, auth, maps, or features wired up yet.
+Solo mode is in place: browse a map, add a spot (name, description, location,
+photos/videos), and see all saved spots with a detail view. Spots are stored
+locally on the device (no account needed yet). Not yet built: auth, finding
+friends, groups, and sharing spot collections.

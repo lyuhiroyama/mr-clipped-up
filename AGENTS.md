@@ -21,20 +21,25 @@ Conventions and notes for AI coding agents working in this repo.
 
 ## Status
 
-Scaffold only. No navigation, auth, maps, or features wired up yet.
+Solo mode implemented: a map screen (`react-native-maps` on device, web
+placeholder), an "add a spot" flow (name, description, location, photos/videos)
+with local `AsyncStorage` persistence, an all-spots list, and a spot detail
+view. Navigation is a native stack (`@react-navigation/native-stack`); the
+hamburger menu is a dropdown modal. Not yet built: auth, find friends, groups,
+and shared spot collections (these will use Supabase).
 
 ## Cursor Cloud specific instructions
 
 - No iOS simulator or device is available in the cloud VM. Run the app via the
- Expo **web** (Metro) target for browser testing: `npx expo start --web`
- (serves on `http://localhost:8081`). `npm run ios`/`npm run android` cannot be
- used here.
+  Expo **web** (Metro) target for browser testing: `npx expo start --web`
+  (serves on `http://localhost:8081`). `npm run ios`/`npm run android` cannot be
+  used here.
 - Web requires `react-dom` and `react-native-web` (already in `package.json`).
- Note: `react-dom` must match the exact `react` version (`19.2.5`), not the
- `expo install` SDK-suggested `19.2.0` — a mismatch causes a blank page with a
- React renderer error in the browser console.
+  Note: `react-dom` must match the exact `react` version (`19.2.5`), not the
+  `expo install` SDK-suggested `19.2.0` — a mismatch causes a blank page with a
+  React renderer error in the browser console.
 - The Supabase client (`src/lib/supabase.ts`) is lazy, so the app runs without
- real Supabase credentials; `getSupabase()` only throws if called with the env
- vars unset. Copy `.env.example` to `.env` to silence the env loader.
+  real Supabase credentials; `getSupabase()` only throws if called with the env
+  vars unset. Copy `.env.example` to `.env` to silence the env loader.
 - Standard checks/commands live in `package.json` scripts and `README.md`
- (`npm run typecheck`, `npm run lint`, `npm run format`).
+  (`npm run typecheck`, `npm run lint`, `npm run format`).
