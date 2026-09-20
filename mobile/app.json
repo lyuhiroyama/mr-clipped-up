@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Mr. Clipped Up",
+    "slug": "mr-clipped-up",
+    "scheme": "mrclippedup",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "web": {
+      "bundler": "metro"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mrclippedup.app",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Your location is used to show nearby skate spots and to pin new spots on the map.",
+        "NSPhotoLibraryUsageDescription": "Photo library access lets you attach photos and videos to skate spots.",
+        "NSCameraUsageDescription": "Camera access lets you snap photos of skate spots.",
+        "NSMicrophoneUsageDescription": "Microphone access is used when recording videos of skate spots."
+      }
+    },
+    "android": {
+      "package": "com.mrclippedup.app"
+    },
+    "plugins": [
+      "expo-apple-authentication",
+      "expo-video",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Your location is used to show nearby skate spots and to pin new spots on the map."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Photo library access lets you attach photos and videos to skate spots.",
+          "cameraPermission": "Camera access lets you snap photos of skate spots."
+        }
+      ],
+      "expo-web-browser"
+    ]
+  }
+}

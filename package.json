@@ -1,32 +1,10 @@
 {
   "name": "mr-clipped-up",
-  "version": "0.0.0",
   "private": true,
-  "main": "index.ts",
   "scripts": {
-    "start": "expo start",
-    "ios": "expo start --ios",
-    "android": "expo start --android",
-    "web": "expo start --web",
-    "lint": "expo lint",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.103.3",
-    "expo": "^55.0.15",
-    "expo-status-bar": "^55.0.5",
-    "react": "19.2.5",
-    "react-dom": "19.2.5",
-    "react-native": "0.85.1",
-    "react-native-web": "^0.21.0"
-  },
-  "devDependencies": {
-    "@types/react": "~19.2.0",
-    "eslint": "^9.0.0",
-    "eslint-config-expo": "^55.0.0",
-    "prettier": "^3.8.3",
-    "typescript": "^5.0.0"
+    "start": "npm run start --prefix mobile",
+    "ios": "npm run ios --prefix mobile",
+    "web": "npm run web --prefix mobile",
+    "server": "npm run dev --prefix server"
   }
 }
