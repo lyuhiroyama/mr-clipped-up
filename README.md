@@ -1,58 +1,37 @@
 # Mr. Clipped Up
 
-iOS app for sharing skate spots with friends.
+iOS app for sharing skate spots with your crew. Drop pins on a map, attach
+photos and videos, share privately with invite codes.
 
-## Stack
+## Run it (Mac + Simulator)
 
-- **App:** React Native via Expo (managed), TypeScript
-- **Backend:** Supabase (Postgres + Auth + Storage)
-- **Tooling:** ESLint (`eslint-config-expo`), Prettier
-
-## Requirements
-
-- Node `22` (see `.nvmrc`)
-- npm
-- Xcode + iOS Simulator (for running on iOS)
-
-## Getting started
+Xcode must be installed and opened once.
 
 ```bash
-nvm use
+git clone https://github.com/lyuhiroyama/mr-clipped-up.git
+cd mr-clipped-up/mobile
+cp .env.example .env
 npm install
-cp .env.example .env  # then fill in real values
-npm run start
+npx expo start --ios
 ```
 
-From the Expo dev server, press `i` to open the iOS simulator.
+No Supabase keys yet is fine. The app starts in **demo mode** (sample spots in
+downtown LA, Apple/Google buttons skip a live account). You still get a real
+Apple Map in the Simulator.
 
-## Scripts
+When you are ready for real accounts, fill in `mobile/.env` and
+`server/.env` from a Supabase project, run `supabase/migrations/0001_init.sql`,
+enable Apple + Google under Authentication → Providers, then restart Expo.
 
-- `npm run start` — Expo dev server
-- `npm run ios` — Expo dev server + iOS simulator
-- `npm run lint` — ESLint via `expo lint`
-- `npm run format` — Prettier write
-- `npm run typecheck` — `tsc --noEmit`
-
-## Project layout
+## Layout
 
 ```
-.
-├── App.tsx              # root component
-├── index.ts             # Expo entry point
-├── app.json             # Expo config (name, slug, bundle id, etc.)
-├── src/
-│   └── lib/
-│       └── supabase.ts  # Supabase client (lazy, env-driven)
-└── ...
+mobile/     Expo app
+server/     Express API
+supabase/   Postgres + RLS + storage bucket
 ```
 
-Path alias `@/*` maps to `src/*` (see `tsconfig.json`).
+## Auth
 
-## Environment variables
-
-See `.env.example`. Anything prefixed `EXPO_PUBLIC_` is shipped to the
-client bundle, so only put values there that are safe on a user's device.
-
-## Status
-
-Foundation only. No navigation, auth, maps, or features wired up yet.
+No email/password. **Sign in with Apple** (native) and **Continue with Google**.
+Session stays on the device until you tap Sign out.

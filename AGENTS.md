@@ -1,40 +1,32 @@
 # AGENTS.md
 
-Conventions and notes for AI coding agents working in this repo.
+Conventions for AI coding agents in this repo.
 
 ## Stack
 
-- Expo (managed) + React Native + TypeScript
-- Supabase (Postgres + Auth + Storage) as the backend
-- Node 22 (see `.nvmrc`), npm for package management
+- Expo (managed) + React Native + TypeScript in `mobile/`
+- Express API in `server/`
+- Supabase (Postgres + Auth + Storage) in `supabase/`
+- Node 22 (`.nvmrc`), npm
 
 ## Conventions
 
-- Path alias: `@/*` maps to `src/*` (see `tsconfig.json`)
-- Run `npm run typecheck` and `npm run lint` before committing
-- Format with `npm run format` (Prettier)
+- Path alias is not used in `mobile/` (relative imports)
 - Never commit `.env`; only update `.env.example`
-- Anything prefixed `EXPO_PUBLIC_` ships in the client bundle, so only put
-  values there that are safe to expose on a user's device
-- Prefer `expo install <pkg>` over `npm install <pkg>` for native modules so
-  versions stay compatible with the current Expo SDK
+- `EXPO_PUBLIC_*` ships in the client bundle
+- Prefer `expo install <pkg>` for native modules
+- Auth is Sign in with Apple + Google only — do not add email/password
 
 ## Status
 
-Scaffold only. No navigation, auth, maps, or features wired up yet.
+Working MVP: map, spots, crews, media, Apple/Google login UI.
+Without Supabase env vars the app runs in demo mode with sample data.
 
 ## Cursor Cloud specific instructions
 
-- No iOS simulator or device is available in the cloud VM. Run the app via the
- Expo **web** (Metro) target for browser testing: `npx expo start --web`
- (serves on `http://localhost:8081`). `npm run ios`/`npm run android` cannot be
- used here.
-- Web requires `react-dom` and `react-native-web` (already in `package.json`).
- Note: `react-dom` must match the exact `react` version (`19.2.5`), not the
- `expo install` SDK-suggested `19.2.0` — a mismatch causes a blank page with a
- React renderer error in the browser console.
-- The Supabase client (`src/lib/supabase.ts`) is lazy, so the app runs without
- real Supabase credentials; `getSupabase()` only throws if called with the env
- vars unset. Copy `.env.example` to `.env` to silence the env loader.
-- Standard checks/commands live in `package.json` scripts and `README.md`
- (`npm run typecheck`, `npm run lint`, `npm run format`).
+- No iOS Simulator here. Use Expo web: `cd mobile && npx expo start --web`
+  (http://localhost:8081). `npm run ios` cannot be used in this VM.
+- `react-dom` must match `react` (19.2.3) or the web page is blank.
+- Demo mode (`isDemo` in `mobile/src/config.ts`) lets the app run without
+  real Supabase. `getSupabase` is not used; the client is created in
+  `mobile/src/lib/supabase.ts`.
